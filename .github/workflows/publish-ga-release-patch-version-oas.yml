@@ -17,7 +17,7 @@ jobs:
         with:
           ref: "master"
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
           role-to-assume: arn:aws:iam::469746060910:role/github-openapi-s3-download
           aws-region: us-west-2
@@ -43,7 +43,7 @@ jobs:
           echo "SANITIZED_PREFIX=$VERSION_WITHOUT_V" >> $GITHUB_OUTPUT
       - name: Generate next version
         id: next-version
-        uses: HardNorth/github-version-generate@v1.3.0
+        uses: HardNorth/github-version-generate@91998704a2b37be20604933d9c989ebade9c5f89 # v1.3.0
         with:
           version: ${{ steps.sanitized-prefix.outputs.SANITIZED_PREFIX }}
           next-version-increment-patch: true
@@ -60,21 +60,21 @@ jobs:
           echo "SPEC_VERSION=$SPEC_VERSION" >> "$GITHUB_ENV"
           echo "NEW_VERSION=v$SPEC_VERSION" >> "$GITHUB_ENV"
       - name: Update OAS docs with new version
-        uses: jacobtomlinson/gha-find-replace@v2
+        uses: jacobtomlinson/gha-find-replace@f485fdc3f67a6d87ae6e3d11e41f648c26d7aee3 # 2.0.0
         with:
           find: '"version": "0.0.0"'
           replace: '"version": "${{ env.SPEC_VERSION }}"'
           regex: false
           include: openapi/*
       - name: Commit changes
-        uses: EndBug/add-and-commit@v9
+        uses: EndBug/add-and-commit@a94899bca583c204427a224a7af87c02f9b325d5 # v9.1.4
         with:
           add: openapi/*
           new_branch: "master"
           tag: "${{ env.NEW_VERSION }}"
           message: "API version ${{ env.NEW_VERSION }}"
       - name: Create release
-        uses: ncipollo/release-action@v1
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
         with:
           tag: "${{ env.NEW_VERSION }}"
           prerelease: false
